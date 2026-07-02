@@ -1,13 +1,9 @@
-from sqlalchemy.orm import Session
-
 from models.user import User
-
+from utils.auth import verify_password, hash_password
 from utils.jwt import create_access_token
 
-from utils.auth import verify_password, hash_password
 
-
-def login(db: Session, username: str, password: str):
+def login(db, username: str, password: str):
 
     user = db.query(User).filter(
         User.username == username
